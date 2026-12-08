@@ -1,0 +1,32 @@
+{
+  "name": "spike-b-webview-bridge",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Phase 0 spike: opencode TUI side spawns a localhost HTTP+WS server and an in-process OS webview (@webview/webview) that renders streamed OpenUI Lang via @openuidev/react-ui. Actions round-trip back over WS.",
+  "scripts": {
+    "dev": "concurrently -n tui,web \"bun run src/tui-side/index.ts\" \"vite src/web-side\"",
+    "tui": "bun run src/tui-side/index.ts",
+    "build:web": "vite build src/web-side --outDir dist-web",
+    "start": "bun run src/tui-side/index.ts"
+  },
+  "dependencies": {
+    "@openuidev/lang-core": "^1.3.0",
+    "@openuidev/react-lang": "^1.3.0",
+    "@openuidev/react-ui": "^1.3.0",
+    "@webview/webview": "^0.10.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@types/ws": "^8.18.0",
+    "@types/bun": "latest",
+    "concurrently": "^9.0.0",
+    "typescript": "^5.5.0",
+    "vite": "^5.4.0",
+    "@vitejs/plugin-react": "^4.3.0"
+  }
+}
